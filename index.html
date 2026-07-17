@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodExpress 🍔</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🍔 FoodExpress
+    </div>
+
+
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search food...">
+
+
+    <div class="header-buttons">
+
+
+    <div class="cart-icon">
+
+        🛒 Cart 
+        (<span id="cartCount">0</span>)
+
+    </div>
+
+
+    <button id="ordersBtn">
+
+        📦 Orders
+
+    </button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+<section class="hero">
+
+    <h1>
+        Delicious Food Delivered Fast 🚀
+    </h1>
+
+
+    <p>
+        Fresh meals from your favourite kitchens
+    </p>
+
+
+
+    <div class="categories">
+
+
+        <button 
+        class="category-btn active"
+        data-category="all">
+
+        All
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="pizza">
+
+        🍕 Pizza
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="burger">
+
+        🍔 Burger
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="pasta">
+
+        🍝 Pasta
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="dessert">
+
+        🍰 Dessert
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="sushi">
+
+        🍣 Sushi
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="salad">
+
+        🥗 Salad
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="drinks">
+
+        🥤 Drinks
+
+        </button>
+
+
+
+        <button 
+        class="category-btn"
+        data-category="noodles">
+
+        🍜 Noodles
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<main class="container">
+
+
+<section class="menu-section">
+
+
+<h2>
+    Popular Dishes
+</h2>
+
+
+<div 
+id="menuGrid"
+class="menu-grid">
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<footer class="cart-footer">
+
+    <div class="footer-left">
+        <h3>
+            🛒 <span id="cartCount">0</span> Items
+        </h3>
+
+        <p>
+            Total :
+            <span id="cartTotal">$0.00</span>
+        </p>
+    </div>
+
+    <div class="footer-right">
+
+        <button id="viewCartBtn">
+            View Cart
+        </button>
+
+        <button id="checkoutBtn">
+            Place Order →
+        </button>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ADD ORDER FORM HERE -->
+
+<div id="orderModal" class="modal">
+
+
+    <div class="modal-box">
+
+
+        <h2>
+            Complete Your Order
+        </h2>
+
+
+        <input 
+        id="customerName"
+        placeholder="Your Name">
+
+
+
+        <input 
+        id="customerPhone"
+        placeholder="Phone Number">
+
+
+
+        <textarea 
+        id="customerAddress"
+        placeholder="Delivery Address"></textarea>
+
+
+
+        <select id="payment">
+
+            <option>
+                Cash on Delivery
+            </option>
+
+
+            <option>
+                UPI Payment
+            </option>
+
+        </select>
+
+
+
+
+        <button id="confirmOrder">
+
+            Confirm Order
+
+        </button>
+
+
+
+        <button id="closeModal">
+
+            Cancel
+
+        </button>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<!-- ADD ORDER HISTORY HERE -->
+
+
+<div id="ordersModal" class="modal">
+
+
+    <div class="modal-box">
+
+
+        <h2>
+            Your Orders 📦
+        </h2>
+
+
+        <div id="orderHistory">
+
+            No Orders Found
+
+        </div>
+
+
+
+        <button id="closeOrders">
+
+            Close
+
+        </button>
+
+
+    </div>
+
+
+</div>
+<div id="cartModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>Your Cart 🛒</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="order-summary">
+
+            <div>
+
+                <p>Subtotal</p>
+
+                <h3 id="cartSubtotal">$0.00</h3>
+
+            </div>
+
+        </div>
+
+        <button id="closeCart">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ORDER TRACKING MODAL -->
+<div id="trackingModal" class="modal">
+
+    <div class="tracking-box">
+
+        <div class="tracking-header">
+            <h2>🚚 Track Your Order</h2>
+            <button id="closeTracking" class="close-btn">✕</button>
+        </div>
+
+        <div class="tracking-content">
+
+            <!-- Order ID & Time -->
+            <div class="order-info-bar">
+                <span id="trackingOrderId">Order #FD000000</span>
+                <span id="trackingOrderTime">17 Jul 2026, 6:35 PM</span>
+            </div>
+
+            <!-- ETA Section -->
+            <div class="eta-section">
+                <h3>Estimated Delivery</h3>
+                <div class="eta-time">
+                    <span class="eta-icon">🕒</span>
+                    <span id="etaMinutes">30</span>
+                    <span>min</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-bar-container">
+                    <div id="trackingProgressBar" class="progress-bar-fill"></div>
+                </div>
+                <span id="progressPercent" class="progress-text">0%</span>
+            </div>
+
+            <!-- Status Timeline -->
+            <div class="timeline-section">
+                <h3>Current Status</h3>
+                <div id="trackingTimeline" class="timeline">
+                    <!-- Timeline items will be added by JS -->
+                </div>
+            </div>
+
+            <!-- Google Map Section -->
+            <div class="map-section">
+                <h3>📍 Live Tracking Map</h3>
+                <div class="map-container">
+                    <div id="googleMap" class="google-map"></div>
+                    <div class="map-info">
+                        <p id="riderDistance">🛵 3.2 km away</p>
+                        <p id="riderEta">⏱️ Arriving in <span id="riderEtaMin">28</span> min</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Partner -->
+            <div class="rider-section">
+                <h3>Delivery Partner</h3>
+                <div class="rider-card">
+                    <div class="rider-avatar">👤</div>
+                    <div class="rider-info">
+                        <h4 id="riderName">Rahul Kumar</h4>
+                        <p class="rider-rating">⭐ <span id="riderRating">4.9</span></p>
+                        <p class="rider-vehicle">🛵 <span id="riderVehicle">TS09 AB 4589</span></p>
+                    </div>
+                    <div class="rider-actions">
+                        <a href="tel:+919876543210" class="call-btn">📞 Call</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary-section">
+                <h3>Your Order</h3>
+                <div id="trackingOrderItems" class="order-items-list">
+                    <!-- Items will be added by JS -->
+                </div>
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="trackingSubtotal">₹0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery</span>
+                        <span>₹40</span>
+                    </div>
+                    <div class="total-row">
+                        <span>GST</span>
+                        <span id="trackingGST">₹0</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total</span>
+                        <span id="trackingTotal">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="address-section">
+                <h3>📍 Delivering To</h3>
+                <p id="trackingAddress">Rajoli, Gadwal</p>
+            </div>
+
+            <!-- Payment Status -->
+            <div class="payment-section">
+                <h3>💳 Payment</h3>
+                <p id="trackingPayment">✅ Cash on Delivery</p>
+            </div>
+
+            <!-- Cancel Order -->
+            <div class="cancel-section">
+                <button id="cancelOrderBtn" class="cancel-btn">❌ Cancel Order</button>
+                <p id="cancelNote" class="cancel-note">Cancellation unavailable after food is picked up</p>
+            </div>
+
+            <!-- Rating Section (hidden until delivered) -->
+            <div id="ratingSection" class="rating-section" style="display:none;">
+                <h3>⭐ Rate Your Order</h3>
+                <div class="star-rating">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <textarea id="reviewText" placeholder="Leave a review (optional)"></textarea>
+                <button id="submitReview" class="submit-review-btn">Submit Review</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div id="notificationPopup" class="notification-popup">
+    <span id="notificationIcon">🔔</span>
+    <span id="notificationText">Status updated</span>
+</div>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
